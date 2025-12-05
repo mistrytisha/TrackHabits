@@ -3,6 +3,7 @@ package com.example.habittracker.ui.screens
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -484,10 +485,11 @@ private fun HighlightCard(
     color: Color,
     modifier: Modifier = Modifier
 ) {
+    val partitionShape = RoundedCornerShape(12.dp)
     Card(
-        modifier = modifier,
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        modifier = modifier.border(1.dp, color.copy(alpha = 0.2f), partitionShape),
+        shape = partitionShape,
+        colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.08f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(
@@ -497,11 +499,15 @@ private fun HighlightCard(
         ) {
             Text(
                 text = title,
+                maxLines = 1,
+                textAlign = TextAlign.Center,
                 fontSize = 12.sp,
                 color = Color(0xFF6B7280)
             )
             Text(
                 text = value,
+                maxLines = 1,
+                textAlign = TextAlign.Center,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
                 color = color

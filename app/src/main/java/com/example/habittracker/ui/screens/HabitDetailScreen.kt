@@ -75,11 +75,7 @@ fun HabitDetailScreen(
     val lastCompletionDate = allCompletions.maxByOrNull { it.date }?.date
 
     habit?.let { currentHabit ->
-        val endDate = when {
-            currentHabit.endDate.isNotBlank() -> currentHabit.endDate
-            lastCompletionDate != null -> lastCompletionDate
-            else -> "Ongoing"
-        }
+        val endDateDisplay = if (currentHabit.endDate.isBlank()) "Continue" else formatDate(currentHabit.endDate)
         Scaffold(
             topBar = {
                 TopAppBar(
@@ -329,7 +325,7 @@ fun HabitDetailScreen(
                         Divider(color = Color(0xFFF3F4F6))
                         Spacer(modifier = Modifier.height(12.dp))
 
-                        StatRow(label = "End Date", value = formatDate(endDate))
+                        StatRow(label = "End Date", value = endDateDisplay)
                     }
                 }
 

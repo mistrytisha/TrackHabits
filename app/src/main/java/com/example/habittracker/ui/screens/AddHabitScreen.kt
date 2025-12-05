@@ -359,7 +359,7 @@ fun AddHabitScreen(
                 onClick = {
                     if (habitTitle.isNotBlank()) {
                         val existingHabit = existingHabitState.value
-                        val resolvedEndDate = if (selectedEndDate.isNotBlank()) selectedEndDate else LocalDate.now().toString()
+                        val resolvedEndDate = if (selectedEndDate.isNotBlank()) selectedEndDate else ""
                         if (habitId != null && existingHabit != null) {
                             viewModel.updateHabit(
                                 existingHabit.copy(
